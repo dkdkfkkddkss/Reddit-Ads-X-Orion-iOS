@@ -1,0 +1,32 @@
+{
+  "manifest_version": 2,
+  "name": "Reddit Ad Nuke",
+  "version": "1.0.0",
+  "description": "Removes ALL ads on reddit.com: promoted posts, feed/sidebar/comment ads, ad beacons, app-install nags, upsell banners. First-party and third-party alike.",
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "*://*.reddit.com/*",
+    "*://*.redditstatic.com/*",
+    "*://*.redditmedia.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.reddit.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "reddit-ad-nuke@dkdkfkkddkss",
+      "strict_min_version": "102.0"
+    }
+  }
+}
