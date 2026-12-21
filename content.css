@@ -1,0 +1,72 @@
+/* Reddit Ad Nuke - CSS kill-list
+ * Applied to every reddit.com page at document start.
+ * Selectors verified against uAssets (uBlock Origin), EasyList and
+ * AdGuard filter repos, December 2026.
+ */
+
+/* ---------- AD UNITS (new Reddit / shreddit) ---------- */
+
+shreddit-ad-post,
+shreddit-comments-page-ad,
+shreddit-dynamic-ad-link,
+shreddit-post[promoted],
+shreddit-post[data-is-promoted="true"],
+article[promoted],
+div[data-before-content="advertisement"],
+div[data-before-content="Werbung"],
+.adLinkBar,
+iframe[src*="ads.reddit.com"],
+iframe[src*="alb.reddit.com"] {
+  display: none !important;
+}
+
+/* Master catch-all: ANY element whose tracking context says it is promoted.
+   Works even when Reddit renames wrapper classes. */
+[data-faceplate-tracking-context*='"promoted":true'] {
+  display: none !important;
+}
+
+/* ---------- AD UNITS (old Reddit) ---------- */
+
+.promotedlink:not([style^="height: 1px;"]),
+.promoted,
+.native-ad-container {
+  display: none !important;
+}
+
+/* ---------- APP-INSTALL NAGS / XPROMO ---------- */
+
+[id^="xpromo-"],
+.configured-xpromo,
+.XPromoBlockingModal,
+xpromo-new-nsfw-blocking-modal,
+xpromo-app-selector,
+shreddit-async-loader[bundlename*="xpromo"],
+#uapp-banner,
+.mobile-web-redirect-bar,
+#sticky-community-header-open-app-cta,
+span[data-part="get-app-btn"],
+div.prompt:has(slot[name="view-in-app-button"]) {
+  display: none !important;
+}
+
+/* ---------- UPSELL / PROMO BANNERS ---------- */
+
+faceplate-tracker[noun="static_left_rail_banner"],
+.premium-banner-outer,
+.listingsignupbar,
+.happening-now-wrap {
+  display: none !important;
+}
+
+/* Reddit injects hidden divs like these to detect ad blockers;
+   the extension's JS deletes them, CSS backup: */
+#adblocktest,
+#acceptabletest {
+  display: block !important;
+  height: 0 !important;
+  width: 0 !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  pointer-events: none !important;
+}
